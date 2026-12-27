@@ -87,11 +87,12 @@ impl RenderState {
         self.heights[slot].store(u64::from(h), Ordering::Relaxed);
     }
 
-    /// 设置特殊值 0 表示该路不使用（同步窗格目标时用于空槽）。
+    /// 设置特殊值 0 表示该路不使用（同步窗格目标时用于空槽），并丢弃信箱中的待消费帧。
     pub fn clear_target(&self, slot: usize) {
         if slot >= 4 { return; }
         self.widths[slot].store(0, Ordering::Relaxed);
         self.heights[slot].store(0, Ordering::Relaxed);
+        *self.latest[slot].lock().unwrap() = None;
     }
 
     /// 读取某一路当前的渲染目标尺寸；未设置时为 (0, 0)。
@@ -190,6 +191,7 @@ pub fn spawn_render_worker(shared: Arc<RenderState>) -> std::io::Result<Vec<Join
                 let tick_start = Instant::now();
                 let job = shared.jobs.lock().unwrap().iter().find(|j| j.slot == slot).cloned();
                 let Some(job) = job else {
+                    bind_active(&mut active, &mut rendered, None);
                     let guard = shared.jobs.lock().unwrap();
                     if !shared.stopped() {
                         let _ = shared.wake.wait_timeout(guard, FRAME_PERIOD);
@@ -197,10 +199,7 @@ pub fn spawn_render_worker(shared: Arc<RenderState>) -> std::io::Result<Vec<Join
                     continue;
                 };
                 let key = Arc::as_ptr(&job.player) as usize;
-                if active.as_ref().is_none_or(|current| current.key != key) {
-                    active = Some(ActiveRender { key, player: Arc::clone(&job.player) });
-                    rendered = None;
-                }
+                bind_active(&mut active, &mut rendered, Some((key, &job.player)));
                 let (w, h) = shared.target(slot);
                 if w > 0 && h > 0 && !shared.has_unconsumed(slot) {
                     let force = needs_redraw(rendered, (w, h));
@@ -227,16 +226,46 @@ pub fn spawn_render_worker(shared: Arc<RenderState>) -> std::io::Result<Vec<Join
     Ok(handles)
 }
 
-/// 渲染线程当前对应的播放器；线程切换播放器或退出时先释放本线程绑定的 OpenGL 上下文。
-struct ActiveRender {
-    key: usize,
-    player: Arc<MpvPlayer>,
+/// 渲染线程释放播放器绑定前需要做的线程级清理。
+trait RenderBinding {
+    fn release_thread(&self);
 }
 
-impl Drop for ActiveRender {
-    fn drop(&mut self) {
-        self.player.release_render_gl();
+impl RenderBinding for MpvPlayer {
+    fn release_thread(&self) {
+        self.release_render_gl();
     }
+}
+
+/// 渲染线程当前对应的播放器；线程切换播放器、失去任务或退出时先释放本线程绑定的 OpenGL 上下文。
+struct ActiveRender<T: RenderBinding = MpvPlayer> {
+    key: usize,
+    player: Arc<T>,
+}
+
+impl<T: RenderBinding> Drop for ActiveRender<T> {
+    fn drop(&mut self) {
+        self.player.release_thread();
+    }
+}
+
+/// 按当前任务更新槽位绑定的播放器；没有任务时释放绑定，并清除已渲染尺寸标记。
+/// 返回 `false` 表示当前没有可渲染任务。
+fn bind_active<T: RenderBinding>(
+    active: &mut Option<ActiveRender<T>>,
+    rendered: &mut Option<(u32, u32)>,
+    job: Option<(usize, &Arc<T>)>,
+) -> bool {
+    let Some((key, player)) = job else {
+        *active = None;
+        *rendered = None;
+        return false;
+    };
+    if active.as_ref().is_none_or(|current| current.key != key) {
+        *active = Some(ActiveRender { key, player: Arc::clone(player) });
+        *rendered = None;
+    }
+    true
 }
 
 #[cfg(test)]
@@ -276,6 +305,41 @@ mod tests {
         assert_eq!(state.target(2), (MAX_WIDTH, 540));
         state.clear_target(2);
         assert_eq!(state.target(2), (0, 0));
+    }
+
+    #[test]
+    fn 清空目标时丢弃信箱中的待消费帧() {
+        let state = RenderState::new();
+        state.publish_latest(0, LatestFrame { epoch: 1, frame: frame(2, 2, 1), status: PlaybackStatus::default() });
+        state.clear_target(0);
+        assert!(state.take_latest(0).is_none());
+        assert!(!state.has_unconsumed(0));
+    }
+
+    #[test]
+    fn 失去任务后释放播放器引用并重置重绘尺寸() {
+        struct Probe {
+            releases: Arc<AtomicU64>,
+        }
+        impl RenderBinding for Probe {
+            fn release_thread(&self) {
+                self.releases.fetch_add(1, Ordering::Relaxed);
+            }
+        }
+
+        let releases = Arc::new(AtomicU64::new(0));
+        let player = Arc::new(Probe { releases: Arc::clone(&releases) });
+        let mut active: Option<ActiveRender<Probe>> = None;
+        let mut rendered = Some((640, 360));
+        let key = Arc::as_ptr(&player) as usize;
+        assert!(bind_active(&mut active, &mut rendered, Some((key, &player))));
+        assert_eq!(Arc::strong_count(&player), 2);
+        assert_eq!(releases.load(Ordering::Relaxed), 0);
+
+        assert!(!bind_active(&mut active, &mut rendered, None));
+        assert_eq!(Arc::strong_count(&player), 1);
+        assert_eq!(releases.load(Ordering::Relaxed), 1);
+        assert!(rendered.is_none());
     }
 
     #[test]
