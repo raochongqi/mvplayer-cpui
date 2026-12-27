@@ -1,0 +1,23 @@
+# 构建产物
+/target/
+/dist/
+
+# 本地临时目录与日志
+/.dsh-tmp/
+*.log
+*.tmp
+
+# 运行与基准测试产生的本地状态
+/bench/results/appdata/
+/bench/results-kylin/appdata/
+/bench/results/*.stdout.txt
+/bench/results/*.stderr.txt
+/bench/results-kylin/*.stdout.txt
+/bench/results-kylin/*.stderr.txt
+
+# 编辑器与操作系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

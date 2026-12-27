@@ -1,0 +1,3151 @@
+{
+  "meta": {
+    "timestamp": "2026-12-27T00:17:54",
+    "host": "LAPTOP",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "cores": 10,
+    "logical_processors": 16,
+    "ram_gb": 31.7,
+    "os": "Microsoft Windows 11 专业版 10.0.26300",
+    "gpus": [
+      "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "Intel(R) UHD Graphics"
+    ],
+    "display": [
+      "2560x1440@165Hz"
+    ],
+    "applied_dpi": 144,
+    "exe": "F:\\programing\\mvplayer-cpui\\target\\release\\mvplayer-cpui.exe",
+    "video_dir": "F:\\programing\\temp_project\\projects\\test_video",
+    "runs_per_case": 3,
+    "seconds_per_run": 12,
+    "cpui": "0.4.3",
+    "note": "Complete mvplayer-cpui application UI; APPDATA isolated with history=false and combination_wait_secs=0."
+  },
+  "runs": [
+    {
+      "case": "four-1080",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.866,
+      "cpu_avg_pct": 11.34,
+      "cpu_peak_pct": 25.12,
+      "cpu_player_s": 23.344,
+      "player_peak_ws_mb": 480.9,
+      "player_peak_private_mb": 485.0,
+      "samples": 101,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.82,
+        "bitmap_build_count": 1289,
+        "bitmap_build_us_mean": 0.73,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 29.982,
+        "pane_shown_fps_max": 30.088,
+        "pane_shown_total": 1289,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.884,
+          "p95": 1.523,
+          "max": 4.377
+        },
+        "cpui_paint_ms": {
+          "mean": 6.35,
+          "p95": 13.119,
+          "max": 19.911
+        },
+        "cpui_total_ms": {
+          "mean": 7.245,
+          "p95": 14.229,
+          "max": 21.41
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-10s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.896,
+            "shown_span_s": 10.001,
+            "first_frame_ms": 435.11,
+            "interval_ms": {
+              "mean": 33.449,
+              "p95": 49.959,
+              "max": 101.055
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.85,
+            "bitmap_build_us_max": 24.0,
+            "mpv_render_us_mean": 13394.2,
+            "mpv_render_us_max": 212810.4,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-20s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 345,
+            "consumed": 344,
+            "shown": 344,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.044,
+            "shown_span_s": 11.417,
+            "first_frame_ms": 551.56,
+            "interval_ms": {
+              "mean": 33.284,
+              "p95": 49.758,
+              "max": 50.884
+            },
+            "bitmap_builds": 344,
+            "bitmap_build_us_mean": 0.69,
+            "bitmap_build_us_max": 3.3,
+            "mpv_render_us_mean": 13746.09,
+            "mpv_render_us_max": 210355.7,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-30s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 346,
+            "consumed": 345,
+            "shown": 345,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.088,
+            "shown_span_s": 11.433,
+            "first_frame_ms": 551.56,
+            "interval_ms": {
+              "mean": 33.236,
+              "p95": 49.658,
+              "max": 50.741
+            },
+            "bitmap_builds": 345,
+            "bitmap_build_us_mean": 0.68,
+            "bitmap_build_us_max": 3.1,
+            "mpv_render_us_mean": 15524.71,
+            "mpv_render_us_max": 211450.5,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-10s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.9,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 634.88,
+            "interval_ms": {
+              "mean": 33.445,
+              "p95": 49.957,
+              "max": 99.732
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.69,
+            "bitmap_build_us_max": 2.8,
+            "mpv_render_us_mean": 12825.25,
+            "mpv_render_us_max": 201780.3,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 1,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-1080",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.891,
+      "cpu_avg_pct": 10.42,
+      "cpu_peak_pct": 25.39,
+      "cpu_player_s": 21.5,
+      "player_peak_ws_mb": 477.5,
+      "player_peak_private_mb": 482.6,
+      "samples": 103,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.018,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.825,
+        "bitmap_build_count": 1300,
+        "bitmap_build_us_mean": 0.7,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 30.004,
+        "pane_shown_fps_max": 30.131,
+        "pane_shown_total": 1300,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.837,
+          "p95": 1.518,
+          "max": 4.604
+        },
+        "cpui_paint_ms": {
+          "mean": 6.084,
+          "p95": 12.956,
+          "max": 19.651
+        },
+        "cpui_total_ms": {
+          "mean": 6.93,
+          "p95": 14.027,
+          "max": 20.473
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-10s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.899,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 351.12,
+            "interval_ms": {
+              "mean": 33.446,
+              "p95": 35.161,
+              "max": 116.825
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.86,
+            "bitmap_build_us_max": 34.4,
+            "mpv_render_us_mean": 14216.27,
+            "mpv_render_us_max": 206019.9,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-20s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 351,
+            "consumed": 350,
+            "shown": 350,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.086,
+            "shown_span_s": 11.6,
+            "first_frame_ms": 384.23,
+            "interval_ms": {
+              "mean": 33.238,
+              "p95": 34.782,
+              "max": 50.593
+            },
+            "bitmap_builds": 350,
+            "bitmap_build_us_mean": 0.76,
+            "bitmap_build_us_max": 2.7,
+            "mpv_render_us_mean": 14011.09,
+            "mpv_render_us_max": 201555.6,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-30s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 351,
+            "consumed": 350,
+            "shown": 350,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.131,
+            "shown_span_s": 11.583,
+            "first_frame_ms": 401.4,
+            "interval_ms": {
+              "mean": 33.189,
+              "p95": 50.313,
+              "max": 50.978
+            },
+            "bitmap_builds": 350,
+            "bitmap_build_us_mean": 0.58,
+            "bitmap_build_us_max": 3.6,
+            "mpv_render_us_mean": 16439.9,
+            "mpv_render_us_max": 210950.3,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-10s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.901,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 434.76,
+            "interval_ms": {
+              "mean": 33.444,
+              "p95": 49.712,
+              "max": 116.868
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.6,
+            "bitmap_build_us_max": 3.0,
+            "mpv_render_us_mean": 15812.89,
+            "mpv_render_us_max": 202989.7,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 2,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-1080",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.88,
+      "cpu_avg_pct": 9.83,
+      "cpu_peak_pct": 25.6,
+      "cpu_player_s": 20.25,
+      "player_peak_ws_mb": 479.6,
+      "player_peak_private_mb": 483.7,
+      "samples": 103,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.823,
+        "bitmap_build_count": 1300,
+        "bitmap_build_us_mean": 0.73,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 29.994,
+        "pane_shown_fps_max": 30.129,
+        "pane_shown_total": 1300,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.802,
+          "p95": 1.353,
+          "max": 3.809
+        },
+        "cpui_paint_ms": {
+          "mean": 5.574,
+          "p95": 10.884,
+          "max": 15.461
+        },
+        "cpui_total_ms": {
+          "mean": 6.385,
+          "p95": 11.896,
+          "max": 17.627
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-10s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.903,
+            "shown_span_s": 9.999,
+            "first_frame_ms": 336.1,
+            "interval_ms": {
+              "mean": 33.441,
+              "p95": 49.879,
+              "max": 116.571
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.85,
+            "bitmap_build_us_max": 4.7,
+            "mpv_render_us_mean": 16067.8,
+            "mpv_render_us_max": 202708.1,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-20s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 351,
+            "consumed": 350,
+            "shown": 350,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.043,
+            "shown_span_s": 11.617,
+            "first_frame_ms": 368.37,
+            "interval_ms": {
+              "mean": 33.286,
+              "p95": 34.012,
+              "max": 50.041
+            },
+            "bitmap_builds": 350,
+            "bitmap_build_us_mean": 0.77,
+            "bitmap_build_us_max": 14.5,
+            "mpv_render_us_mean": 14251.7,
+            "mpv_render_us_max": 202375.9,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-30s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 351,
+            "consumed": 350,
+            "shown": 350,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.129,
+            "shown_span_s": 11.583,
+            "first_frame_ms": 368.37,
+            "interval_ms": {
+              "mean": 33.19,
+              "p95": 49.823,
+              "max": 50.922
+            },
+            "bitmap_builds": 350,
+            "bitmap_build_us_mean": 0.65,
+            "bitmap_build_us_max": 3.0,
+            "mpv_render_us_mean": 12986.75,
+            "mpv_render_us_max": 201856.1,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-10s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.9,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 418.45,
+            "interval_ms": {
+              "mean": 33.445,
+              "p95": 34.098,
+              "max": 100.36
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.67,
+            "bitmap_build_us_max": 7.2,
+            "mpv_render_us_mean": 14553.15,
+            "mpv_render_us_max": 202202.7,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 3,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "single-1080",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.566,
+      "cpu_avg_pct": 7.43,
+      "cpu_peak_pct": 27.46,
+      "cpu_player_s": 14.938,
+      "player_peak_ws_mb": 189.6,
+      "player_peak_private_mb": 183.9,
+      "samples": 101,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.821,
+        "bitmap_build_count": 352,
+        "bitmap_build_us_mean": 0.77,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 30.128,
+        "pane_shown_fps_max": 30.128,
+        "pane_shown_total": 352,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.641,
+          "p95": 1.222,
+          "max": 3.165
+        },
+        "cpui_paint_ms": {
+          "mean": 5.955,
+          "p95": 10.755,
+          "max": 14.704
+        },
+        "cpui_total_ms": {
+          "mean": 6.604,
+          "p95": 11.787,
+          "max": 15.572
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-30s.mp4",
+            "bitmap_px": [
+              1920,
+              962
+            ],
+            "produced": 353,
+            "consumed": 352,
+            "shown": 352,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.128,
+            "shown_span_s": 11.65,
+            "first_frame_ms": 335.32,
+            "interval_ms": {
+              "mean": 33.192,
+              "p95": 49.908,
+              "max": 50.989
+            },
+            "bitmap_builds": 352,
+            "bitmap_build_us_mean": 0.77,
+            "bitmap_build_us_max": 2.3,
+            "mpv_render_us_mean": 16990.32,
+            "mpv_render_us_max": 204628.9,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 1,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "single-1080",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.488,
+      "cpu_avg_pct": 8.05,
+      "cpu_peak_pct": 23.4,
+      "cpu_player_s": 16.094,
+      "player_peak_ws_mb": 189.6,
+      "player_peak_private_mb": 186.6,
+      "samples": 100,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.018,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.825,
+        "bitmap_build_count": 351,
+        "bitmap_build_us_mean": 0.83,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 30.086,
+        "pane_shown_fps_max": 30.086,
+        "pane_shown_total": 351,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.638,
+          "p95": 1.21,
+          "max": 3.817
+        },
+        "cpui_paint_ms": {
+          "mean": 6.116,
+          "p95": 11.041,
+          "max": 13.14
+        },
+        "cpui_total_ms": {
+          "mean": 6.762,
+          "p95": 12.023,
+          "max": 14.734
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-30s.mp4",
+            "bitmap_px": [
+              1920,
+              962
+            ],
+            "produced": 352,
+            "consumed": 351,
+            "shown": 351,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.086,
+            "shown_span_s": 11.633,
+            "first_frame_ms": 334.86,
+            "interval_ms": {
+              "mean": 33.238,
+              "p95": 50.046,
+              "max": 51.019
+            },
+            "bitmap_builds": 351,
+            "bitmap_build_us_mean": 0.83,
+            "bitmap_build_us_max": 5.4,
+            "mpv_render_us_mean": 14799.32,
+            "mpv_render_us_max": 205515.1,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 2,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "single-1080",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.55,
+      "cpu_avg_pct": 6.68,
+      "cpu_peak_pct": 25.38,
+      "cpu_player_s": 13.422,
+      "player_peak_ws_mb": 188.8,
+      "player_peak_private_mb": 186.4,
+      "samples": 102,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.821,
+        "bitmap_build_count": 351,
+        "bitmap_build_us_mean": 0.76,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 30.129,
+        "pane_shown_fps_max": 30.129,
+        "pane_shown_total": 351,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.621,
+          "p95": 1.133,
+          "max": 4.849
+        },
+        "cpui_paint_ms": {
+          "mean": 6.061,
+          "p95": 11.03,
+          "max": 13.736
+        },
+        "cpui_total_ms": {
+          "mean": 6.689,
+          "p95": 12.063,
+          "max": 14.56
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\1080p-sample-30s.mp4",
+            "bitmap_px": [
+              1920,
+              962
+            ],
+            "produced": 352,
+            "consumed": 351,
+            "shown": 351,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.129,
+            "shown_span_s": 11.617,
+            "first_frame_ms": 351.61,
+            "interval_ms": {
+              "mean": 33.191,
+              "p95": 34.02,
+              "max": 48.131
+            },
+            "bitmap_builds": 351,
+            "bitmap_build_us_mean": 0.76,
+            "bitmap_build_us_max": 2.4,
+            "mpv_render_us_mean": 14389.44,
+            "mpv_render_us_max": 209223.2,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 3,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-720-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.45,
+      "cpu_avg_pct": 3.92,
+      "cpu_peak_pct": 23.42,
+      "cpu_player_s": 7.812,
+      "player_peak_ws_mb": 309.7,
+      "player_peak_private_mb": 309.4,
+      "samples": 102,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          960,
+          540
+        ],
+        "window_logical": [
+          640.0,
+          360.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.018,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.824,
+        "bitmap_build_count": 1200,
+        "bitmap_build_us_mean": 0.52,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 29.9,
+        "pane_shown_fps_max": 29.9,
+        "pane_shown_total": 1200,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.404,
+          "p95": 0.664,
+          "max": 2.229
+        },
+        "cpui_paint_ms": {
+          "mean": 1.24,
+          "p95": 2.726,
+          "max": 3.852
+        },
+        "cpui_total_ms": {
+          "mean": 1.652,
+          "p95": 3.146,
+          "max": 4.721
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.9,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 351.11,
+            "interval_ms": {
+              "mean": 33.445,
+              "p95": 50.159,
+              "max": 100.478
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.6,
+            "bitmap_build_us_max": 2.3,
+            "mpv_render_us_mean": 16112.38,
+            "mpv_render_us_max": 202939.1,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.9,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 351.11,
+            "interval_ms": {
+              "mean": 33.445,
+              "p95": 49.53,
+              "max": 100.479
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.48,
+            "bitmap_build_us_max": 2.0,
+            "mpv_render_us_mean": 15929.68,
+            "mpv_render_us_max": 208338.9,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.9,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 351.11,
+            "interval_ms": {
+              "mean": 33.445,
+              "p95": 49.659,
+              "max": 100.481
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.47,
+            "bitmap_build_us_max": 4.6,
+            "mpv_render_us_mean": 15080.51,
+            "mpv_render_us_max": 207741.3,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.9,
+            "shown_span_s": 10.0,
+            "first_frame_ms": 351.12,
+            "interval_ms": {
+              "mean": 33.445,
+              "p95": 49.487,
+              "max": 100.481
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.54,
+            "bitmap_build_us_max": 25.9,
+            "mpv_render_us_mean": 15370.91,
+            "mpv_render_us_max": 207299.4,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 1,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-720-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.641,
+      "cpu_avg_pct": 3.58,
+      "cpu_peak_pct": 15.65,
+      "cpu_player_s": 7.234,
+      "player_peak_ws_mb": 308.6,
+      "player_peak_private_mb": 308.9,
+      "samples": 104,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          960,
+          540
+        ],
+        "window_logical": [
+          640.0,
+          360.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.018,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.825,
+        "bitmap_build_count": 1205,
+        "bitmap_build_us_mean": 0.5,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 29.826,
+        "pane_shown_fps_max": 29.85,
+        "pane_shown_total": 1205,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.399,
+          "p95": 0.692,
+          "max": 2.602
+        },
+        "cpui_paint_ms": {
+          "mean": 1.215,
+          "p95": 2.663,
+          "max": 4.022
+        },
+        "cpui_total_ms": {
+          "mean": 1.621,
+          "p95": 3.132,
+          "max": 4.335
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.85,
+            "shown_span_s": 10.017,
+            "first_frame_ms": 334.58,
+            "interval_ms": {
+              "mean": 33.501,
+              "p95": 34.279,
+              "max": 117.0
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.66,
+            "bitmap_build_us_max": 2.4,
+            "mpv_render_us_mean": 15534.79,
+            "mpv_render_us_max": 206150.7,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 305,
+            "consumed": 305,
+            "shown": 305,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.755,
+            "shown_span_s": 10.217,
+            "first_frame_ms": 134.61,
+            "interval_ms": {
+              "mean": 33.608,
+              "p95": 34.39,
+              "max": 117.002
+            },
+            "bitmap_builds": 305,
+            "bitmap_build_us_mean": 0.47,
+            "bitmap_build_us_max": 2.4,
+            "mpv_render_us_mean": 14507.49,
+            "mpv_render_us_max": 34063.2,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.85,
+            "shown_span_s": 10.017,
+            "first_frame_ms": 334.58,
+            "interval_ms": {
+              "mean": 33.501,
+              "p95": 34.297,
+              "max": 117.004
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.44,
+            "bitmap_build_us_max": 2.2,
+            "mpv_render_us_mean": 15445.62,
+            "mpv_render_us_max": 206563.8,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.85,
+            "shown_span_s": 10.017,
+            "first_frame_ms": 334.58,
+            "interval_ms": {
+              "mean": 33.501,
+              "p95": 34.274,
+              "max": 117.007
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.45,
+            "bitmap_build_us_max": 2.2,
+            "mpv_render_us_mean": 15036.77,
+            "mpv_render_us_max": 209997.7,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 2,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-720-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.456,
+      "cpu_avg_pct": 3.78,
+      "cpu_peak_pct": 15.87,
+      "cpu_player_s": 7.531,
+      "player_peak_ws_mb": 308.9,
+      "player_peak_private_mb": 309.7,
+      "samples": 102,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          960,
+          540
+        ],
+        "window_logical": [
+          640.0,
+          360.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.018,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.826,
+        "bitmap_build_count": 1200,
+        "bitmap_build_us_mean": 0.52,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 29.902,
+        "pane_shown_fps_max": 29.902,
+        "pane_shown_total": 1200,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.419,
+          "p95": 0.692,
+          "max": 3.179
+        },
+        "cpui_paint_ms": {
+          "mean": 1.251,
+          "p95": 2.735,
+          "max": 4.157
+        },
+        "cpui_total_ms": {
+          "mean": 1.678,
+          "p95": 3.186,
+          "max": 4.803
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.902,
+            "shown_span_s": 9.999,
+            "first_frame_ms": 335.39,
+            "interval_ms": {
+              "mean": 33.443,
+              "p95": 34.297,
+              "max": 116.815
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.64,
+            "bitmap_build_us_max": 2.6,
+            "mpv_render_us_mean": 13979.88,
+            "mpv_render_us_max": 213396.3,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.902,
+            "shown_span_s": 9.999,
+            "first_frame_ms": 335.39,
+            "interval_ms": {
+              "mean": 33.443,
+              "p95": 34.113,
+              "max": 116.816
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.49,
+            "bitmap_build_us_max": 3.4,
+            "mpv_render_us_mean": 14168.1,
+            "mpv_render_us_max": 209891.1,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.902,
+            "shown_span_s": 9.999,
+            "first_frame_ms": 335.39,
+            "interval_ms": {
+              "mean": 33.443,
+              "p95": 34.269,
+              "max": 116.818
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.47,
+            "bitmap_build_us_max": 2.9,
+            "mpv_render_us_mean": 14377.93,
+            "mpv_render_us_max": 202667.6,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-720p.mp4",
+            "bitmap_px": [
+              476,
+              208
+            ],
+            "produced": 300,
+            "consumed": 300,
+            "shown": 300,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 29.902,
+            "shown_span_s": 9.999,
+            "first_frame_ms": 335.39,
+            "interval_ms": {
+              "mean": 33.443,
+              "p95": 34.339,
+              "max": 116.819
+            },
+            "bitmap_builds": 300,
+            "bitmap_build_us_mean": 0.49,
+            "bitmap_build_us_max": 5.1,
+            "mpv_render_us_mean": 14466.42,
+            "mpv_render_us_max": 206745.5,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 3,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-vertical",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 13.0,
+      "cpu_avg_pct": 10.88,
+      "cpu_peak_pct": 25.41,
+      "cpu_player_s": 22.625,
+      "player_peak_ws_mb": 481.2,
+      "player_peak_private_mb": 483.5,
+      "samples": 104,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.824,
+        "bitmap_build_count": 1373,
+        "bitmap_build_us_mean": 0.6,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 29.956,
+        "pane_shown_fps_max": 30.0,
+        "pane_shown_total": 1373,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.805,
+          "p95": 1.415,
+          "max": 2.923
+        },
+        "cpui_paint_ms": {
+          "mean": 5.903,
+          "p95": 11.229,
+          "max": 13.147
+        },
+        "cpui_total_ms": {
+          "mean": 6.717,
+          "p95": 12.19,
+          "max": 14.305
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 344,
+            "consumed": 343,
+            "shown": 343,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 29.956,
+            "shown_span_s": 11.417,
+            "first_frame_ms": 567.99,
+            "interval_ms": {
+              "mean": 33.382,
+              "p95": 34.122,
+              "max": 66.93
+            },
+            "bitmap_builds": 343,
+            "bitmap_build_us_mean": 0.69,
+            "bitmap_build_us_max": 4.6,
+            "mpv_render_us_mean": 14275.03,
+            "mpv_render_us_max": 423758.5,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 343,
+            "consumed": 342,
+            "shown": 342,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 29.955,
+            "shown_span_s": 11.384,
+            "first_frame_ms": 584.84,
+            "interval_ms": {
+              "mean": 33.383,
+              "p95": 49.479,
+              "max": 66.322
+            },
+            "bitmap_builds": 342,
+            "bitmap_build_us_mean": 0.58,
+            "bitmap_build_us_max": 2.5,
+            "mpv_render_us_mean": 13752.03,
+            "mpv_render_us_max": 402877.9,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 342,
+            "consumed": 341,
+            "shown": 341,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 29.912,
+            "shown_span_s": 11.367,
+            "first_frame_ms": 601.62,
+            "interval_ms": {
+              "mean": 33.432,
+              "p95": 50.134,
+              "max": 83.127
+            },
+            "bitmap_builds": 341,
+            "bitmap_build_us_mean": 0.56,
+            "bitmap_build_us_max": 4.7,
+            "mpv_render_us_mean": 13252.84,
+            "mpv_render_us_max": 401043.7,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 348,
+            "consumed": 347,
+            "shown": 347,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.0,
+            "shown_span_s": 11.533,
+            "first_frame_ms": 435.0,
+            "interval_ms": {
+              "mean": 33.334,
+              "p95": 49.788,
+              "max": 51.292
+            },
+            "bitmap_builds": 347,
+            "bitmap_build_us_mean": 0.56,
+            "bitmap_build_us_max": 2.3,
+            "mpv_render_us_mean": 14501.9,
+            "mpv_render_us_max": 204981.4,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 1,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-vertical",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.883,
+      "cpu_avg_pct": 11.18,
+      "cpu_peak_pct": 25.07,
+      "cpu_player_s": 23.047,
+      "player_peak_ws_mb": 484.0,
+      "player_peak_private_mb": 486.7,
+      "samples": 103,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.822,
+        "bitmap_build_count": 1375,
+        "bitmap_build_us_mean": 0.68,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 30.0,
+        "pane_shown_fps_max": 30.045,
+        "pane_shown_total": 1375,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.81,
+          "p95": 1.412,
+          "max": 4.176
+        },
+        "cpui_paint_ms": {
+          "mean": 6.305,
+          "p95": 12.001,
+          "max": 15.686
+        },
+        "cpui_total_ms": {
+          "mean": 7.124,
+          "p95": 13.043,
+          "max": 17.091
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 345,
+            "consumed": 344,
+            "shown": 344,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.045,
+            "shown_span_s": 11.416,
+            "first_frame_ms": 568.31,
+            "interval_ms": {
+              "mean": 33.284,
+              "p95": 34.088,
+              "max": 50.584
+            },
+            "bitmap_builds": 344,
+            "bitmap_build_us_mean": 0.73,
+            "bitmap_build_us_max": 3.2,
+            "mpv_render_us_mean": 15308.99,
+            "mpv_render_us_max": 405826.9,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 343,
+            "consumed": 342,
+            "shown": 342,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 29.956,
+            "shown_span_s": 11.383,
+            "first_frame_ms": 601.44,
+            "interval_ms": {
+              "mean": 33.382,
+              "p95": 49.928,
+              "max": 50.82
+            },
+            "bitmap_builds": 342,
+            "bitmap_build_us_mean": 0.71,
+            "bitmap_build_us_max": 2.8,
+            "mpv_render_us_mean": 13137.23,
+            "mpv_render_us_max": 402744.5,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 349,
+            "consumed": 348,
+            "shown": 348,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.043,
+            "shown_span_s": 11.55,
+            "first_frame_ms": 417.84,
+            "interval_ms": {
+              "mean": 33.286,
+              "p95": 34.156,
+              "max": 50.1
+            },
+            "bitmap_builds": 348,
+            "bitmap_build_us_mean": 0.61,
+            "bitmap_build_us_max": 4.4,
+            "mpv_render_us_mean": 13774.69,
+            "mpv_render_us_max": 201741.1,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 342,
+            "consumed": 341,
+            "shown": 341,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 29.956,
+            "shown_span_s": 11.35,
+            "first_frame_ms": 634.82,
+            "interval_ms": {
+              "mean": 33.382,
+              "p95": 34.062,
+              "max": 83.37
+            },
+            "bitmap_builds": 341,
+            "bitmap_build_us_mean": 0.66,
+            "bitmap_build_us_max": 2.5,
+            "mpv_render_us_mean": 15159.86,
+            "mpv_render_us_max": 403308.7,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 2,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-vertical",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.857,
+      "cpu_avg_pct": 10.94,
+      "cpu_peak_pct": 26.99,
+      "cpu_player_s": 22.5,
+      "player_peak_ws_mb": 483.0,
+      "player_peak_private_mb": 485.9,
+      "samples": 103,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.822,
+        "bitmap_build_count": 1385,
+        "bitmap_build_us_mean": 0.65,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 30.043,
+        "pane_shown_fps_max": 30.129,
+        "pane_shown_total": 1385,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.724,
+          "p95": 1.315,
+          "max": 3.72
+        },
+        "cpui_paint_ms": {
+          "mean": 6.548,
+          "p95": 12.105,
+          "max": 13.887
+        },
+        "cpui_total_ms": {
+          "mean": 7.28,
+          "p95": 13.137,
+          "max": 16.303
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 352,
+            "consumed": 351,
+            "shown": 351,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.129,
+            "shown_span_s": 11.617,
+            "first_frame_ms": 368.33,
+            "interval_ms": {
+              "mean": 33.19,
+              "p95": 34.015,
+              "max": 51.088
+            },
+            "bitmap_builds": 351,
+            "bitmap_build_us_mean": 0.72,
+            "bitmap_build_us_max": 2.2,
+            "mpv_render_us_mean": 13886.52,
+            "mpv_render_us_max": 204835.9,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 344,
+            "consumed": 343,
+            "shown": 343,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.046,
+            "shown_span_s": 11.383,
+            "first_frame_ms": 602.2,
+            "interval_ms": {
+              "mean": 33.283,
+              "p95": 33.975,
+              "max": 50.034
+            },
+            "bitmap_builds": 343,
+            "bitmap_build_us_mean": 0.65,
+            "bitmap_build_us_max": 2.9,
+            "mpv_render_us_mean": 14491.2,
+            "mpv_render_us_max": 403212.5,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 343,
+            "consumed": 342,
+            "shown": 342,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 29.912,
+            "shown_span_s": 11.4,
+            "first_frame_ms": 584.88,
+            "interval_ms": {
+              "mean": 33.431,
+              "p95": 33.974,
+              "max": 83.349
+            },
+            "bitmap_builds": 342,
+            "bitmap_build_us_mean": 0.65,
+            "bitmap_build_us_max": 2.4,
+            "mpv_render_us_mean": 14709.96,
+            "mpv_render_us_max": 402206.3,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-vertical-15s.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 350,
+            "consumed": 349,
+            "shown": 349,
+            "dropped": 0,
+            "not_shown": 1,
+            "shown_fps": 30.087,
+            "shown_span_s": 11.567,
+            "first_frame_ms": 418.36,
+            "interval_ms": {
+              "mean": 33.237,
+              "p95": 33.976,
+              "max": 50.511
+            },
+            "bitmap_builds": 349,
+            "bitmap_build_us_mean": 0.57,
+            "bitmap_build_us_max": 3.0,
+            "mpv_render_us_mean": 13407.95,
+            "mpv_render_us_max": 201550.2,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 3,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-4k",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.838,
+      "cpu_avg_pct": 22.03,
+      "cpu_peak_pct": 45.6,
+      "cpu_player_s": 45.25,
+      "player_peak_ws_mb": 1124.5,
+      "player_peak_private_mb": 1141.6,
+      "samples": 101,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.019,
+        "seconds_setting": 12.0,
+        "ui_frames": 717,
+        "ui_frames_per_s": 59.656,
+        "bitmap_build_count": 1109,
+        "bitmap_build_us_mean": 0.62,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 28.117,
+        "pane_shown_fps_max": 28.575,
+        "pane_shown_total": 1109,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.89,
+          "p95": 1.896,
+          "max": 3.981
+        },
+        "cpui_paint_ms": {
+          "mean": 7.033,
+          "p95": 16.799,
+          "max": 28.398
+        },
+        "cpui_total_ms": {
+          "mean": 7.932,
+          "p95": 17.891,
+          "max": 28.85
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 273,
+            "consumed": 273,
+            "shown": 273,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 27.661,
+            "shown_span_s": 9.833,
+            "first_frame_ms": 501.5,
+            "interval_ms": {
+              "mean": 36.152,
+              "p95": 66.475,
+              "max": 83.082
+            },
+            "bitmap_builds": 273,
+            "bitmap_build_us_mean": 0.69,
+            "bitmap_build_us_max": 2.9,
+            "mpv_render_us_mean": 18846.46,
+            "mpv_render_us_max": 203462.2,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 282,
+            "consumed": 282,
+            "shown": 282,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 28.575,
+            "shown_span_s": 9.834,
+            "first_frame_ms": 900.68,
+            "interval_ms": {
+              "mean": 34.996,
+              "p95": 66.285,
+              "max": 133.727
+            },
+            "bitmap_builds": 282,
+            "bitmap_build_us_mean": 0.61,
+            "bitmap_build_us_max": 5.4,
+            "mpv_render_us_mean": 18113.99,
+            "mpv_render_us_max": 221262.3,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 281,
+            "consumed": 281,
+            "shown": 281,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 28.57,
+            "shown_span_s": 9.801,
+            "first_frame_ms": 934.02,
+            "interval_ms": {
+              "mean": 35.002,
+              "p95": 66.453,
+              "max": 84.104
+            },
+            "bitmap_builds": 281,
+            "bitmap_build_us_mean": 0.58,
+            "bitmap_build_us_max": 3.1,
+            "mpv_render_us_mean": 18781.33,
+            "mpv_render_us_max": 204050.5,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 273,
+            "consumed": 273,
+            "shown": 273,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 27.662,
+            "shown_span_s": 9.833,
+            "first_frame_ms": 1284.14,
+            "interval_ms": {
+              "mean": 36.151,
+              "p95": 66.471,
+              "max": 149.909
+            },
+            "bitmap_builds": 273,
+            "bitmap_build_us_mean": 0.58,
+            "bitmap_build_us_max": 2.4,
+            "mpv_render_us_mean": 19441.51,
+            "mpv_render_us_max": 201187.1,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 1,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-4k",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.791,
+      "cpu_avg_pct": 23.47,
+      "cpu_peak_pct": 49.4,
+      "cpu_player_s": 48.031,
+      "player_peak_ws_mb": 1125.5,
+      "player_peak_private_mb": 1142.3,
+      "samples": 101,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.018,
+        "seconds_setting": 12.0,
+        "ui_frames": 715,
+        "ui_frames_per_s": 59.492,
+        "bitmap_build_count": 1096,
+        "bitmap_build_us_mean": 0.65,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 27.832,
+        "pane_shown_fps_max": 28.571,
+        "pane_shown_total": 1096,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 1.022,
+          "p95": 2.481,
+          "max": 4.41
+        },
+        "cpui_paint_ms": {
+          "mean": 7.328,
+          "p95": 17.764,
+          "max": 32.324
+        },
+        "cpui_total_ms": {
+          "mean": 8.361,
+          "p95": 19.193,
+          "max": 34.042
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 275,
+            "consumed": 275,
+            "shown": 275,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 28.004,
+            "shown_span_s": 9.784,
+            "first_frame_ms": 751.29,
+            "interval_ms": {
+              "mean": 35.709,
+              "p95": 66.101,
+              "max": 99.576
+            },
+            "bitmap_builds": 275,
+            "bitmap_build_us_mean": 0.7,
+            "bitmap_build_us_max": 3.2,
+            "mpv_render_us_mean": 18936.94,
+            "mpv_render_us_max": 209653.9,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 281,
+            "consumed": 281,
+            "shown": 281,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 28.571,
+            "shown_span_s": 9.8,
+            "first_frame_ms": 768.13,
+            "interval_ms": {
+              "mean": 35.0,
+              "p95": 62.823,
+              "max": 68.573
+            },
+            "bitmap_builds": 281,
+            "bitmap_build_us_mean": 0.65,
+            "bitmap_build_us_max": 2.8,
+            "mpv_render_us_mean": 17920.33,
+            "mpv_render_us_max": 203221.3,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 275,
+            "consumed": 275,
+            "shown": 275,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 27.865,
+            "shown_span_s": 9.833,
+            "first_frame_ms": 818.1,
+            "interval_ms": {
+              "mean": 35.888,
+              "p95": 65.64,
+              "max": 100.187
+            },
+            "bitmap_builds": 275,
+            "bitmap_build_us_mean": 0.65,
+            "bitmap_build_us_max": 2.8,
+            "mpv_render_us_mean": 18940.24,
+            "mpv_render_us_max": 202386.3,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 265,
+            "consumed": 265,
+            "shown": 265,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 26.888,
+            "shown_span_s": 9.818,
+            "first_frame_ms": 967.89,
+            "interval_ms": {
+              "mean": 37.191,
+              "p95": 66.62,
+              "max": 166.809
+            },
+            "bitmap_builds": 265,
+            "bitmap_build_us_mean": 0.61,
+            "bitmap_build_us_max": 3.4,
+            "mpv_render_us_mean": 19612.72,
+            "mpv_render_us_max": 201754.0,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 2,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    {
+      "case": "four-4k",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_s": 12.756,
+      "cpu_avg_pct": 22.35,
+      "cpu_peak_pct": 47.15,
+      "cpu_player_s": 45.625,
+      "player_peak_ws_mb": 1124.9,
+      "player_peak_private_mb": 1143.1,
+      "samples": 101,
+      "report": {
+        "cpui_version": "0.4.3",
+        "mode": "mvplayer",
+        "window_px": [
+          1920,
+          1080
+        ],
+        "window_logical": [
+          1280.0,
+          720.0
+        ],
+        "scale_factor": 1.5,
+        "run_s": 12.02,
+        "seconds_setting": 12.0,
+        "ui_frames": 719,
+        "ui_frames_per_s": 59.816,
+        "bitmap_build_count": 1073,
+        "bitmap_build_us_mean": 0.65,
+        "pane_shown_fps_min": 0.0,
+        "pane_shown_fps_mean": 27.166,
+        "pane_shown_fps_max": 27.917,
+        "pane_shown_total": 1073,
+        "pane_dropped_total": 0,
+        "cpui_layout_ms": {
+          "mean": 0.794,
+          "p95": 1.597,
+          "max": 3.731
+        },
+        "cpui_paint_ms": {
+          "mean": 6.978,
+          "p95": 17.562,
+          "max": 27.775
+        },
+        "cpui_total_ms": {
+          "mean": 7.782,
+          "p95": 18.382,
+          "max": 28.062
+        },
+        "panes": [
+          {
+            "slot": 0,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 276,
+            "consumed": 276,
+            "shown": 276,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 27.917,
+            "shown_span_s": 9.85,
+            "first_frame_ms": 518.48,
+            "interval_ms": {
+              "mean": 35.82,
+              "p95": 66.496,
+              "max": 83.576
+            },
+            "bitmap_builds": 276,
+            "bitmap_build_us_mean": 0.7,
+            "bitmap_build_us_max": 3.0,
+            "mpv_render_us_mean": 19362.73,
+            "mpv_render_us_max": 208048.9,
+            "error": null
+          },
+          {
+            "slot": 1,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 273,
+            "consumed": 273,
+            "shown": 273,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 27.615,
+            "shown_span_s": 9.85,
+            "first_frame_ms": 702.02,
+            "interval_ms": {
+              "mean": 36.213,
+              "p95": 66.413,
+              "max": 99.989
+            },
+            "bitmap_builds": 273,
+            "bitmap_build_us_mean": 0.68,
+            "bitmap_build_us_max": 3.2,
+            "mpv_render_us_mean": 19141.98,
+            "mpv_render_us_max": 202224.8,
+            "error": null
+          },
+          {
+            "slot": 2,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 257,
+            "consumed": 257,
+            "shown": 257,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 26.034,
+            "shown_span_s": 9.833,
+            "first_frame_ms": 718.52,
+            "interval_ms": {
+              "mean": 38.412,
+              "p95": 66.662,
+              "max": 83.904
+            },
+            "bitmap_builds": 257,
+            "bitmap_build_us_mean": 0.63,
+            "bitmap_build_us_max": 2.7,
+            "mpv_render_us_mean": 21332.35,
+            "mpv_render_us_max": 203261.3,
+            "error": null
+          },
+          {
+            "slot": 3,
+            "path": "F:\\programing\\temp_project\\projects\\test_video\\sample-10s-2160p.mp4",
+            "bitmap_px": [
+              956,
+              478
+            ],
+            "produced": 267,
+            "consumed": 267,
+            "shown": 267,
+            "dropped": 0,
+            "not_shown": 0,
+            "shown_fps": 27.097,
+            "shown_span_s": 9.817,
+            "first_frame_ms": 851.83,
+            "interval_ms": {
+              "mean": 36.905,
+              "p95": 66.364,
+              "max": 117.46
+            },
+            "bitmap_builds": 267,
+            "bitmap_build_us_mean": 0.59,
+            "bitmap_build_us_max": 2.8,
+            "mpv_render_us_mean": 19882.33,
+            "mpv_render_us_max": 203071.6,
+            "error": null
+          }
+        ],
+        "error": null
+      },
+      "run": 3,
+      "attempt": 1,
+      "valid": true,
+      "invalid_reason": ""
+    }
+  ],
+  "aggregate": [
+    {
+      "case": "four-1080",
+      "runs": 3,
+      "ok": 3,
+      "stats": {
+        "pane_shown_fps_min": {
+          "mean": 29.898,
+          "min": 29.896,
+          "max": 29.9,
+          "median": 29.899,
+          "n": 3
+        },
+        "pane_shown_fps_mean": {
+          "mean": 29.993,
+          "min": 29.982,
+          "max": 30.004,
+          "median": 29.994,
+          "n": 3
+        },
+        "pane_shown_fps_max": {
+          "mean": 30.116,
+          "min": 30.088,
+          "max": 30.131,
+          "median": 30.129,
+          "n": 3
+        },
+        "pane_dropped_total": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_dropped_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_not_shown_max": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "median": 1.0,
+          "n": 3
+        },
+        "pane_produced_min": {
+          "mean": 300.0,
+          "min": 300.0,
+          "max": 300.0,
+          "median": 300.0,
+          "n": 3
+        },
+        "pane_consumed_min": {
+          "mean": 300.0,
+          "min": 300.0,
+          "max": 300.0,
+          "median": 300.0,
+          "n": 3
+        },
+        "pane_first_frame_max": {
+          "mean": 496.03,
+          "min": 418.45,
+          "max": 634.88,
+          "median": 434.76,
+          "n": 3
+        },
+        "pane_interval_p95_max": {
+          "mean": 50.05,
+          "min": 49.879,
+          "max": 50.313,
+          "median": 49.959,
+          "n": 3
+        },
+        "pane_interval_p95_mean": {
+          "mean": 44.759,
+          "min": 41.953,
+          "max": 49.833,
+          "median": 42.492,
+          "n": 3
+        },
+        "pane_interval_max": {
+          "mean": 111.498,
+          "min": 101.055,
+          "max": 116.868,
+          "median": 116.571,
+          "n": 3
+        },
+        "ui_frames_per_s": {
+          "mean": 59.823,
+          "min": 59.82,
+          "max": 59.825,
+          "median": 59.823,
+          "n": 3
+        },
+        "bitmap_builds": {
+          "mean": 1296.333,
+          "min": 1289.0,
+          "max": 1300.0,
+          "median": 1300.0,
+          "n": 3
+        },
+        "bitmap_build_us_mean": {
+          "mean": 0.72,
+          "min": 0.7,
+          "max": 0.73,
+          "median": 0.73,
+          "n": 3
+        },
+        "layout_ms": {
+          "mean": 0.841,
+          "min": 0.802,
+          "max": 0.884,
+          "median": 0.837,
+          "n": 3
+        },
+        "paint_ms": {
+          "mean": 6.003,
+          "min": 5.574,
+          "max": 6.35,
+          "median": 6.084,
+          "n": 3
+        },
+        "paint_p95_ms": {
+          "mean": 12.32,
+          "min": 10.884,
+          "max": 13.119,
+          "median": 12.956,
+          "n": 3
+        },
+        "total_ms": {
+          "mean": 6.853,
+          "min": 6.385,
+          "max": 7.245,
+          "median": 6.93,
+          "n": 3
+        },
+        "run_s": {
+          "mean": 12.019,
+          "min": 12.018,
+          "max": 12.019,
+          "median": 12.019,
+          "n": 3
+        },
+        "cpu_avg_pct": {
+          "mean": 10.53,
+          "min": 9.83,
+          "max": 11.34,
+          "median": 10.42,
+          "n": 3
+        },
+        "cpu_peak_pct": {
+          "mean": 25.37,
+          "min": 25.12,
+          "max": 25.6,
+          "median": 25.39,
+          "n": 3
+        },
+        "player_peak_ws_mb": {
+          "mean": 479.333,
+          "min": 477.5,
+          "max": 480.9,
+          "median": 479.6,
+          "n": 3
+        },
+        "player_peak_private_mb": {
+          "mean": 483.767,
+          "min": 482.6,
+          "max": 485.0,
+          "median": 483.7,
+          "n": 3
+        }
+      }
+    },
+    {
+      "case": "four-4k",
+      "runs": 3,
+      "ok": 3,
+      "stats": {
+        "pane_shown_fps_min": {
+          "mean": 26.861,
+          "min": 26.034,
+          "max": 27.661,
+          "median": 26.888,
+          "n": 3
+        },
+        "pane_shown_fps_mean": {
+          "mean": 27.705,
+          "min": 27.166,
+          "max": 28.117,
+          "median": 27.832,
+          "n": 3
+        },
+        "pane_shown_fps_max": {
+          "mean": 28.354,
+          "min": 27.917,
+          "max": 28.575,
+          "median": 28.571,
+          "n": 3
+        },
+        "pane_dropped_total": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_dropped_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_not_shown_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_produced_min": {
+          "mean": 265.0,
+          "min": 257.0,
+          "max": 273.0,
+          "median": 265.0,
+          "n": 3
+        },
+        "pane_consumed_min": {
+          "mean": 265.0,
+          "min": 257.0,
+          "max": 273.0,
+          "median": 265.0,
+          "n": 3
+        },
+        "pane_first_frame_max": {
+          "mean": 1034.62,
+          "min": 851.83,
+          "max": 1284.14,
+          "median": 967.89,
+          "n": 3
+        },
+        "pane_interval_p95_max": {
+          "mean": 66.586,
+          "min": 66.475,
+          "max": 66.662,
+          "median": 66.62,
+          "n": 3
+        },
+        "pane_interval_p95_mean": {
+          "mean": 66.067,
+          "min": 65.296,
+          "max": 66.484,
+          "median": 66.421,
+          "n": 3
+        },
+        "pane_interval_max": {
+          "mean": 144.726,
+          "min": 117.46,
+          "max": 166.809,
+          "median": 149.909,
+          "n": 3
+        },
+        "ui_frames_per_s": {
+          "mean": 59.655,
+          "min": 59.492,
+          "max": 59.816,
+          "median": 59.656,
+          "n": 3
+        },
+        "bitmap_builds": {
+          "mean": 1092.667,
+          "min": 1073.0,
+          "max": 1109.0,
+          "median": 1096.0,
+          "n": 3
+        },
+        "bitmap_build_us_mean": {
+          "mean": 0.64,
+          "min": 0.62,
+          "max": 0.65,
+          "median": 0.65,
+          "n": 3
+        },
+        "layout_ms": {
+          "mean": 0.902,
+          "min": 0.794,
+          "max": 1.022,
+          "median": 0.89,
+          "n": 3
+        },
+        "paint_ms": {
+          "mean": 7.113,
+          "min": 6.978,
+          "max": 7.328,
+          "median": 7.033,
+          "n": 3
+        },
+        "paint_p95_ms": {
+          "mean": 17.375,
+          "min": 16.799,
+          "max": 17.764,
+          "median": 17.562,
+          "n": 3
+        },
+        "total_ms": {
+          "mean": 8.025,
+          "min": 7.782,
+          "max": 8.361,
+          "median": 7.932,
+          "n": 3
+        },
+        "run_s": {
+          "mean": 12.019,
+          "min": 12.018,
+          "max": 12.02,
+          "median": 12.019,
+          "n": 3
+        },
+        "cpu_avg_pct": {
+          "mean": 22.617,
+          "min": 22.03,
+          "max": 23.47,
+          "median": 22.35,
+          "n": 3
+        },
+        "cpu_peak_pct": {
+          "mean": 47.383,
+          "min": 45.6,
+          "max": 49.4,
+          "median": 47.15,
+          "n": 3
+        },
+        "player_peak_ws_mb": {
+          "mean": 1124.967,
+          "min": 1124.5,
+          "max": 1125.5,
+          "median": 1124.9,
+          "n": 3
+        },
+        "player_peak_private_mb": {
+          "mean": 1142.333,
+          "min": 1141.6,
+          "max": 1143.1,
+          "median": 1142.3,
+          "n": 3
+        }
+      }
+    },
+    {
+      "case": "four-720-window",
+      "runs": 3,
+      "ok": 3,
+      "stats": {
+        "pane_shown_fps_min": {
+          "mean": 29.852,
+          "min": 29.755,
+          "max": 29.902,
+          "median": 29.9,
+          "n": 3
+        },
+        "pane_shown_fps_mean": {
+          "mean": 29.876,
+          "min": 29.826,
+          "max": 29.902,
+          "median": 29.9,
+          "n": 3
+        },
+        "pane_shown_fps_max": {
+          "mean": 29.884,
+          "min": 29.85,
+          "max": 29.902,
+          "median": 29.9,
+          "n": 3
+        },
+        "pane_dropped_total": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_dropped_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_not_shown_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_produced_min": {
+          "mean": 300.0,
+          "min": 300.0,
+          "max": 300.0,
+          "median": 300.0,
+          "n": 3
+        },
+        "pane_consumed_min": {
+          "mean": 300.0,
+          "min": 300.0,
+          "max": 300.0,
+          "median": 300.0,
+          "n": 3
+        },
+        "pane_first_frame_max": {
+          "mean": 340.363,
+          "min": 334.58,
+          "max": 351.12,
+          "median": 335.39,
+          "n": 3
+        },
+        "pane_interval_p95_max": {
+          "mean": 39.629,
+          "min": 34.339,
+          "max": 50.159,
+          "median": 34.39,
+          "n": 3
+        },
+        "pane_interval_p95_mean": {
+          "mean": 39.424,
+          "min": 34.255,
+          "max": 49.709,
+          "median": 34.31,
+          "n": 3
+        },
+        "pane_interval_max": {
+          "mean": 111.436,
+          "min": 100.481,
+          "max": 117.007,
+          "median": 116.819,
+          "n": 3
+        },
+        "ui_frames_per_s": {
+          "mean": 59.825,
+          "min": 59.824,
+          "max": 59.826,
+          "median": 59.825,
+          "n": 3
+        },
+        "bitmap_builds": {
+          "mean": 1201.667,
+          "min": 1200.0,
+          "max": 1205.0,
+          "median": 1200.0,
+          "n": 3
+        },
+        "bitmap_build_us_mean": {
+          "mean": 0.513,
+          "min": 0.5,
+          "max": 0.52,
+          "median": 0.52,
+          "n": 3
+        },
+        "layout_ms": {
+          "mean": 0.407,
+          "min": 0.399,
+          "max": 0.419,
+          "median": 0.404,
+          "n": 3
+        },
+        "paint_ms": {
+          "mean": 1.235,
+          "min": 1.215,
+          "max": 1.251,
+          "median": 1.24,
+          "n": 3
+        },
+        "paint_p95_ms": {
+          "mean": 2.708,
+          "min": 2.663,
+          "max": 2.735,
+          "median": 2.726,
+          "n": 3
+        },
+        "total_ms": {
+          "mean": 1.65,
+          "min": 1.621,
+          "max": 1.678,
+          "median": 1.652,
+          "n": 3
+        },
+        "run_s": {
+          "mean": 12.018,
+          "min": 12.018,
+          "max": 12.018,
+          "median": 12.018,
+          "n": 3
+        },
+        "cpu_avg_pct": {
+          "mean": 3.76,
+          "min": 3.58,
+          "max": 3.92,
+          "median": 3.78,
+          "n": 3
+        },
+        "cpu_peak_pct": {
+          "mean": 18.313,
+          "min": 15.65,
+          "max": 23.42,
+          "median": 15.87,
+          "n": 3
+        },
+        "player_peak_ws_mb": {
+          "mean": 309.067,
+          "min": 308.6,
+          "max": 309.7,
+          "median": 308.9,
+          "n": 3
+        },
+        "player_peak_private_mb": {
+          "mean": 309.333,
+          "min": 308.9,
+          "max": 309.7,
+          "median": 309.4,
+          "n": 3
+        }
+      }
+    },
+    {
+      "case": "four-vertical",
+      "runs": 3,
+      "ok": 3,
+      "stats": {
+        "pane_shown_fps_min": {
+          "mean": 29.927,
+          "min": 29.912,
+          "max": 29.956,
+          "median": 29.912,
+          "n": 3
+        },
+        "pane_shown_fps_mean": {
+          "mean": 30.0,
+          "min": 29.956,
+          "max": 30.043,
+          "median": 30.0,
+          "n": 3
+        },
+        "pane_shown_fps_max": {
+          "mean": 30.058,
+          "min": 30.0,
+          "max": 30.129,
+          "median": 30.045,
+          "n": 3
+        },
+        "pane_dropped_total": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_dropped_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_not_shown_max": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "median": 1.0,
+          "n": 3
+        },
+        "pane_produced_min": {
+          "mean": 342.333,
+          "min": 342.0,
+          "max": 343.0,
+          "median": 342.0,
+          "n": 3
+        },
+        "pane_consumed_min": {
+          "mean": 341.333,
+          "min": 341.0,
+          "max": 342.0,
+          "median": 341.0,
+          "n": 3
+        },
+        "pane_first_frame_max": {
+          "mean": 612.88,
+          "min": 601.62,
+          "max": 634.82,
+          "median": 602.2,
+          "n": 3
+        },
+        "pane_interval_p95_max": {
+          "mean": 44.692,
+          "min": 34.015,
+          "max": 50.134,
+          "median": 49.928,
+          "n": 3
+        },
+        "pane_interval_p95_mean": {
+          "mean": 39.308,
+          "min": 33.985,
+          "max": 45.881,
+          "median": 38.058,
+          "n": 3
+        },
+        "pane_interval_max": {
+          "mean": 83.282,
+          "min": 83.127,
+          "max": 83.37,
+          "median": 83.349,
+          "n": 3
+        },
+        "ui_frames_per_s": {
+          "mean": 59.823,
+          "min": 59.822,
+          "max": 59.824,
+          "median": 59.822,
+          "n": 3
+        },
+        "bitmap_builds": {
+          "mean": 1377.667,
+          "min": 1373.0,
+          "max": 1385.0,
+          "median": 1375.0,
+          "n": 3
+        },
+        "bitmap_build_us_mean": {
+          "mean": 0.643,
+          "min": 0.6,
+          "max": 0.68,
+          "median": 0.65,
+          "n": 3
+        },
+        "layout_ms": {
+          "mean": 0.78,
+          "min": 0.724,
+          "max": 0.81,
+          "median": 0.805,
+          "n": 3
+        },
+        "paint_ms": {
+          "mean": 6.252,
+          "min": 5.903,
+          "max": 6.548,
+          "median": 6.305,
+          "n": 3
+        },
+        "paint_p95_ms": {
+          "mean": 11.778,
+          "min": 11.229,
+          "max": 12.105,
+          "median": 12.001,
+          "n": 3
+        },
+        "total_ms": {
+          "mean": 7.04,
+          "min": 6.717,
+          "max": 7.28,
+          "median": 7.124,
+          "n": 3
+        },
+        "run_s": {
+          "mean": 12.019,
+          "min": 12.019,
+          "max": 12.019,
+          "median": 12.019,
+          "n": 3
+        },
+        "cpu_avg_pct": {
+          "mean": 11.0,
+          "min": 10.88,
+          "max": 11.18,
+          "median": 10.94,
+          "n": 3
+        },
+        "cpu_peak_pct": {
+          "mean": 25.823,
+          "min": 25.07,
+          "max": 26.99,
+          "median": 25.41,
+          "n": 3
+        },
+        "player_peak_ws_mb": {
+          "mean": 482.733,
+          "min": 481.2,
+          "max": 484.0,
+          "median": 483.0,
+          "n": 3
+        },
+        "player_peak_private_mb": {
+          "mean": 485.367,
+          "min": 483.5,
+          "max": 486.7,
+          "median": 485.9,
+          "n": 3
+        }
+      }
+    },
+    {
+      "case": "single-1080",
+      "runs": 3,
+      "ok": 3,
+      "stats": {
+        "pane_shown_fps_min": {
+          "mean": 30.114,
+          "min": 30.086,
+          "max": 30.129,
+          "median": 30.128,
+          "n": 3
+        },
+        "pane_shown_fps_mean": {
+          "mean": 30.114,
+          "min": 30.086,
+          "max": 30.129,
+          "median": 30.128,
+          "n": 3
+        },
+        "pane_shown_fps_max": {
+          "mean": 30.114,
+          "min": 30.086,
+          "max": 30.129,
+          "median": 30.128,
+          "n": 3
+        },
+        "pane_dropped_total": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_dropped_max": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "n": 3
+        },
+        "pane_not_shown_max": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "median": 1.0,
+          "n": 3
+        },
+        "pane_produced_min": {
+          "mean": 352.333,
+          "min": 352.0,
+          "max": 353.0,
+          "median": 352.0,
+          "n": 3
+        },
+        "pane_consumed_min": {
+          "mean": 351.333,
+          "min": 351.0,
+          "max": 352.0,
+          "median": 351.0,
+          "n": 3
+        },
+        "pane_first_frame_max": {
+          "mean": 340.597,
+          "min": 334.86,
+          "max": 351.61,
+          "median": 335.32,
+          "n": 3
+        },
+        "pane_interval_p95_max": {
+          "mean": 44.658,
+          "min": 34.02,
+          "max": 50.046,
+          "median": 49.908,
+          "n": 3
+        },
+        "pane_interval_p95_mean": {
+          "mean": 44.658,
+          "min": 34.02,
+          "max": 50.046,
+          "median": 49.908,
+          "n": 3
+        },
+        "pane_interval_max": {
+          "mean": 50.046,
+          "min": 48.131,
+          "max": 51.019,
+          "median": 50.989,
+          "n": 3
+        },
+        "ui_frames_per_s": {
+          "mean": 59.822,
+          "min": 59.821,
+          "max": 59.825,
+          "median": 59.821,
+          "n": 3
+        },
+        "bitmap_builds": {
+          "mean": 351.333,
+          "min": 351.0,
+          "max": 352.0,
+          "median": 351.0,
+          "n": 3
+        },
+        "bitmap_build_us_mean": {
+          "mean": 0.787,
+          "min": 0.76,
+          "max": 0.83,
+          "median": 0.77,
+          "n": 3
+        },
+        "layout_ms": {
+          "mean": 0.633,
+          "min": 0.621,
+          "max": 0.641,
+          "median": 0.638,
+          "n": 3
+        },
+        "paint_ms": {
+          "mean": 6.044,
+          "min": 5.955,
+          "max": 6.116,
+          "median": 6.061,
+          "n": 3
+        },
+        "paint_p95_ms": {
+          "mean": 10.942,
+          "min": 10.755,
+          "max": 11.041,
+          "median": 11.03,
+          "n": 3
+        },
+        "total_ms": {
+          "mean": 6.685,
+          "min": 6.604,
+          "max": 6.762,
+          "median": 6.689,
+          "n": 3
+        },
+        "run_s": {
+          "mean": 12.019,
+          "min": 12.018,
+          "max": 12.019,
+          "median": 12.019,
+          "n": 3
+        },
+        "cpu_avg_pct": {
+          "mean": 7.387,
+          "min": 6.68,
+          "max": 8.05,
+          "median": 7.43,
+          "n": 3
+        },
+        "cpu_peak_pct": {
+          "mean": 25.413,
+          "min": 23.4,
+          "max": 27.46,
+          "median": 25.38,
+          "n": 3
+        },
+        "player_peak_ws_mb": {
+          "mean": 189.333,
+          "min": 188.8,
+          "max": 189.6,
+          "median": 189.6,
+          "n": 3
+        },
+        "player_peak_private_mb": {
+          "mean": 185.633,
+          "min": 183.9,
+          "max": 186.6,
+          "median": 186.4,
+          "n": 3
+        }
+      }
+    }
+  ]
+}
