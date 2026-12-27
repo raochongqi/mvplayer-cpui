@@ -9,17 +9,15 @@ use device_query::{DeviceQuery, DeviceState, Keycode};
 
 /// 按住多少毫秒后开始第一次连跳。
 pub const HOLD_DELAY: Duration = Duration::from_millis(500);
-/// 长按 ←/→ 每次跳转的毫秒数。
-pub const HOLD_STEP_MS: i64 = 10_000;
 
 /// 一次轮询的推进结果。
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HoldAction {
     /// 无变化。
     None,
-    /// 短按后松开：跳一次 `dir * HOLD_STEP_MS`。
+    /// 短按后松开：跳一次 `dir * step_ms`（`dir` 为方向，`step_ms` 为推进时传入的档位毫秒数）。
     ShortPress(i64),
-    /// 按住达到节拍：再跳一次 `dir * HOLD_STEP_MS`。
+    /// 按住达到节拍：再跳一次 `dir * step_ms`。
     Step(i64),
 }
 
@@ -68,11 +66,18 @@ impl HoldState {
 /// - `hold`：状态机；
 /// - `is_down`：目标方向键当前是否按下，`None` 表示无法查询；
 /// - `blocked`：当前是否应屏蔽（对话框打开或输入框聚焦）；
-/// - `now`：本帧时间。
+/// - `now`：本帧时间；
+/// - `step_ms`：一次跳转的毫秒数，由调用方取当前档位。
 ///
 /// # 返回值
 /// 松开时若从未触发连跳返回 `ShortPress`；按住满 `HOLD_DELAY` 后每满一个节拍返回 `Step`。
-pub fn advance_hold(hold: &mut HoldState, is_down: Option<bool>, blocked: bool, now: Instant) -> HoldAction {
+pub fn advance_hold(
+    hold: &mut HoldState,
+    is_down: Option<bool>,
+    blocked: bool,
+    now: Instant,
+    step_ms: i64,
+) -> HoldAction {
     let Some(dir) = hold.dir else { return HoldAction::None; };
     if blocked {
         hold.cancel();
@@ -83,7 +88,7 @@ pub fn advance_hold(hold: &mut HoldState, is_down: Option<bool>, blocked: bool, 
             if now >= hold.next_step {
                 hold.ticks += 1;
                 hold.next_step = now + HOLD_DELAY;
-                HoldAction::Step(dir * HOLD_STEP_MS)
+                HoldAction::Step(dir * step_ms)
             } else {
                 HoldAction::None
             }
@@ -91,7 +96,7 @@ pub fn advance_hold(hold: &mut HoldState, is_down: Option<bool>, blocked: bool, 
         Some(false) => {
             let ticks = hold.ticks;
             hold.cancel();
-            if ticks == 0 { HoldAction::ShortPress(dir * HOLD_STEP_MS) } else { HoldAction::None }
+            if ticks == 0 { HoldAction::ShortPress(dir * step_ms) } else { HoldAction::None }
         }
         None => {
             hold.cancel();
@@ -129,15 +134,18 @@ impl Default for KeyPoll {
 mod tests {
     use super::*;
 
+    /// 测试用的全局档位（毫秒）。
+    const STEP_MS: i64 = 5_000;
+
     #[test]
     fn 短按在松开时只跳一次() {
         let t0 = Instant::now();
         let mut hold = HoldState::default();
         hold.start(-1, t0);
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(100)), HoldAction::None);
-        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(200)), HoldAction::ShortPress(-HOLD_STEP_MS));
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(100), STEP_MS), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(200), STEP_MS), HoldAction::ShortPress(-STEP_MS));
         assert!(!hold.active());
-        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(300)), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(300), STEP_MS), HoldAction::None);
     }
 
     #[test]
@@ -145,11 +153,11 @@ mod tests {
         let t0 = Instant::now();
         let mut hold = HoldState::default();
         hold.start(1, t0);
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(499)), HoldAction::None);
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(500)), HoldAction::Step(HOLD_STEP_MS));
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(800)), HoldAction::None);
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(1000)), HoldAction::Step(HOLD_STEP_MS));
-        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(1200)), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(499), STEP_MS), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(500), STEP_MS), HoldAction::Step(STEP_MS));
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(800), STEP_MS), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(1000), STEP_MS), HoldAction::Step(STEP_MS));
+        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(1200), STEP_MS), HoldAction::None);
     }
 
     #[test]
@@ -157,10 +165,10 @@ mod tests {
         let t0 = Instant::now();
         let mut hold = HoldState::default();
         hold.start(-1, t0);
-        assert_eq!(advance_hold(&mut hold, Some(false), true, t0 + Duration::from_millis(600)), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(false), true, t0 + Duration::from_millis(600), STEP_MS), HoldAction::None);
         assert!(!hold.active());
         hold.start(1, t0);
-        assert_eq!(advance_hold(&mut hold, None, false, t0 + Duration::from_millis(600)), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, None, false, t0 + Duration::from_millis(600), STEP_MS), HoldAction::None);
         assert!(!hold.active());
     }
 
@@ -171,10 +179,22 @@ mod tests {
         hold.start(1, t0);
         hold.start(1, t0 + Duration::from_millis(100));
         hold.start(1, t0 + Duration::from_millis(200));
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(400)), HoldAction::None);
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(500)), HoldAction::Step(HOLD_STEP_MS));
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(900)), HoldAction::None);
-        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(1000)), HoldAction::Step(HOLD_STEP_MS));
-        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(1100)), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(400), STEP_MS), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(500), STEP_MS), HoldAction::Step(STEP_MS));
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(900), STEP_MS), HoldAction::None);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(1000), STEP_MS), HoldAction::Step(STEP_MS));
+        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(1100), STEP_MS), HoldAction::None);
+    }
+
+    #[test]
+    fn 连跳使用每次推进传入的当前档位() {
+        let t0 = Instant::now();
+        let mut hold = HoldState::default();
+        hold.start(1, t0);
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(500), 5_000), HoldAction::Step(5_000));
+        assert_eq!(advance_hold(&mut hold, Some(true), false, t0 + Duration::from_millis(1000), 15_000), HoldAction::Step(15_000));
+        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(1100), 15_000), HoldAction::None);
+        hold.start(-1, t0);
+        assert_eq!(advance_hold(&mut hold, Some(false), false, t0 + Duration::from_millis(200), 3_000), HoldAction::ShortPress(-3_000));
     }
 }

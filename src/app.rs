@@ -307,8 +307,12 @@ impl AppState {
     }
 
     /// 选择布局；仅在路数匹配时生效。
+    /// 再次选择当前布局时复位分隔线比例；切换到其他布局保留比例。
     pub fn set_layout(&mut self, layout: Layout) {
         if layout.valid_for(self.layout_count()) {
+            if self.layout == layout {
+                self.ratios = Ratios::default();
+            }
             self.layout = layout;
         }
     }
@@ -490,7 +494,8 @@ impl AppState {
     fn poll_hold(&mut self, now: Instant) {
         let blocked = self.panel.is_some() || self.notice.is_some();
         let is_down = self.hold.dir.and_then(|dir| self.keypoll.is_down(dir));
-        match advance_hold(&mut self.hold, is_down, blocked, now) {
+        let step_ms = model::step_ms(self.global_step);
+        match advance_hold(&mut self.hold, is_down, blocked, now, step_ms) {
             HoldAction::ShortPress(ms) | HoldAction::Step(ms) => self.seek_all(ms),
             HoldAction::None => {}
         }

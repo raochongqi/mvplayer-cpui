@@ -8,7 +8,6 @@ use cpui::{Bitmap, CursorIcon, IconName, Key, Place, Response, Shortcut, Ui};
 use crate::app::{AppState, HistoryTab, Panel, SplitDrag, FOOTER_HEIGHT, TOOLBAR_HEIGHT};
 use crate::combination::CombinationSignature;
 use crate::files;
-use crate::keypoll;
 use crate::layout::{self, Layout, Splitter};
 use crate::model;
 use crate::theme;
@@ -164,13 +163,7 @@ fn toolbar_center(state: &mut AppState, ui: &mut Ui<'_>, tooltips: &mut Tooltips
             let delta = model::step_ms(state.global_step);
             state.seek_all(-delta);
         }
-        let mut options: Vec<(i64, String)> = model::preset_global_steps()
-            .into_iter()
-            .filter_map(|label| model::parse_step(&label).map(|v| (v, label)))
-            .collect();
-        if !options.iter().any(|(v, _)| *v == state.global_step) {
-            options.push((state.global_step, format!("{}s", state.global_step)));
-        }
+        let options = step_options(&state.settings.steps, state.global_step);
         let mut current = state.global_step;
         if ui.select(&mut current, &options).small().changed() {
             state.global_step = current;
@@ -190,6 +183,41 @@ fn toolbar_center(state: &mut AppState, ui: &mut Ui<'_>, tooltips: &mut Tooltips
             state.toggle_all();
         }
     });
+}
+
+/// 把设置里的跳转档位转成下拉选项；当前值不在设置列表时补一项，保证现有档位仍能显示。
+///
+/// # 参数
+/// - `steps`：设置中的档位文本，例如 `10s`；
+/// - `current`：当前使用的档位秒数。
+///
+/// # 返回值
+/// 按设置顺序排列的（秒数，显示文本）列表，必要时末尾追加当前值。
+fn step_options(steps: &[String], current: i64) -> Vec<(i64, String)> {
+    let mut options: Vec<(i64, String)> = steps
+        .iter()
+        .filter_map(|label| model::parse_step(label).map(|v| (v, label.clone())))
+        .collect();
+    if !options.iter().any(|(v, _)| *v == current) {
+        options.push((current, format!("{current}s")));
+    }
+    options
+}
+
+/// 计算位图在窗格内的等比显示比例，正常尺寸保持 1:1，仅超出时缩小。
+///
+/// # 参数
+/// - `pane_w`/`pane_h`：窗格逻辑宽高；
+/// - `content_w`/`content_h`：位图换算后的逻辑宽高。
+///
+/// # 返回值
+/// 0..=1 的比例；内容尺寸非正数时返回 1。
+fn fit_scale(pane_w: f32, pane_h: f32, content_w: f32, content_h: f32) -> f32 {
+    if content_w > 0.0 && content_h > 0.0 {
+        (pane_w / content_w).min(pane_h / content_h).min(1.0).max(0.0)
+    } else {
+        1.0
+    }
 }
 
 /// 顶栏右组：全局倍速、叠加倍速步进与设置入口。
@@ -266,7 +294,10 @@ fn draw_footer(state: &mut AppState, ui: &mut Ui<'_>) {
                 .text_color(theme::MUTED)
                 .w_fill()
                 .truncate();
-            ui.text("空格 全局暂停　←/→ 全局 ±10s　拖动中缝调整布局")
+            ui.text(format!(
+                "空格 全局暂停　←/→ 全局 ±{}s　拖动中缝调整布局",
+                state.global_step
+            ))
                 .text_size(11.0)
                 .text_color(theme::MUTED);
         });
@@ -417,8 +448,12 @@ fn draw_pane(state: &mut AppState, ui: &mut Ui<'_>, slot: usize, rect: layout::R
     let bitmap: Option<Bitmap> = state.slots[slot].frame.clone();
     if let Some(bitmap) = bitmap {
         let (bw, bh) = bitmap.size();
-        let lw = bw as f32 / scale;
-        let lh = bh as f32 / scale;
+        let raw_w = bw as f32 / scale;
+        let raw_h = bh as f32 / scale;
+        // 目标尺寸更新前可能短暂收到旧尺寸帧，显示侧再限幅一次，正常播放保持 1:1。
+        let fit = fit_scale(rect.w, rect.h, raw_w, raw_h);
+        let lw = raw_w * fit;
+        let lh = raw_h * fit;
         let x = rect.x + (rect.w - lw) * 0.5;
         let y = rect.y + (rect.h - lh) * 0.5;
         ui.overlay(Place::At(x, TOOLBAR_HEIGHT + y))
@@ -506,16 +541,8 @@ fn draw_hud(
                         state.seek_pane_fraction(slot, fraction);
                     }
 
-                    let mut step_options: Vec<(i64, String)> = state
-                        .settings
-                        .steps
-                        .iter()
-                        .filter_map(|label| model::parse_step(label).map(|v| (v, label.clone())))
-                        .collect();
                     let current_step = state.slots[slot].step_seconds;
-                    if !step_options.iter().any(|(v, _)| *v == current_step) {
-                        step_options.push((current_step, format!("{current_step}s")));
-                    }
+                    let step_options = step_options(&state.settings.steps, current_step);
                     let mut step = current_step;
                     let step_response = ui.select(&mut step, &step_options).small().response();
                     tooltips.push((step_response, "这一路的跳转档位".to_string()));
@@ -1025,7 +1052,7 @@ fn settings_dialog(state: &mut AppState, ui: &mut Ui<'_>) {
 
     ui.text("跳转档位").text_size(12.0).text_color(theme::TEXT);
     ui.text_input(&mut state.draft_steps).w_fill();
-    ui.text("逗号分隔；出现在每路档位下拉里")
+    ui.text("逗号分隔；出现在每路与全局档位下拉里")
         .text_size(11.0)
         .text_color(theme::MUTED);
 
@@ -1090,11 +1117,11 @@ fn handle_keys(state: &mut AppState, ui: &mut Ui<'_>) {
         }
     } else {
         if ui.key_pressed(Key::Left) {
-            state.seek_all(-keypoll::HOLD_STEP_MS);
+            state.seek_all(-model::step_ms(state.global_step));
             ui.take_key(Key::Left);
         }
         if ui.key_pressed(Key::Right) {
-            state.seek_all(keypoll::HOLD_STEP_MS);
+            state.seek_all(model::step_ms(state.global_step));
             ui.take_key(Key::Right);
         }
     }
@@ -1105,5 +1132,31 @@ fn handle_dropped(state: &mut AppState, ui: &mut Ui<'_>) {
     let dropped = ui.input().dropped.clone();
     for path in dropped {
         state.add_file(&path);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn 档位下拉使用设置列表并在缺失时保留当前值() {
+        let steps = ["5s".to_string(), "15s".to_string(), "bad".to_string()];
+        assert_eq!(
+            step_options(&steps, 10),
+            vec![(5, "5s".to_string()), (15, "15s".to_string()), (10, "10s".to_string())]
+        );
+        assert_eq!(
+            step_options(&steps, 15),
+            vec![(5, "5s".to_string()), (15, "15s".to_string())]
+        );
+    }
+
+    #[test]
+    fn 位图正常保持原比例超出时按窗格限幅() {
+        assert_eq!(fit_scale(800.0, 450.0, 640.0, 360.0), 1.0);
+        assert_eq!(fit_scale(400.0, 450.0, 800.0, 400.0), 0.5);
+        assert_eq!(fit_scale(800.0, 225.0, 800.0, 450.0), 0.5);
+        assert_eq!(fit_scale(800.0, 450.0, 0.0, 450.0), 1.0);
     }
 }

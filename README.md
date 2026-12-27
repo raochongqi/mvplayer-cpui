@@ -16,15 +16,15 @@ mvPlayer 在 **CPUI 0.4.3** 上的重写版：最多同时播放 4 路视频，�
 | 功能 | 说明 |
 |---|---|
 | 四路 + 七布局 | 独占 / 左右双列 / 上下双列 / 左一右二 / 左二右一 / 左上三格 / 四宫格；仅当 `valid_for(路数)` 时可用；装/卸后自动回到合法默认布局，槽位前移 |
-| 分隔带 | 5px，拖动范围 0.1–0.9；竖带全高；横带在 TwoH/ThreeQ/Four 全宽，在 ThreeL 只覆盖右列、ThreeR 只覆盖左列；交叉点按下后按实际拖动方向锁定竖带或横带；ThreeQ 右下空位 |
+| 分隔带 | 5px，拖动范围 0.1–0.9；对当前布局再次点击布局按钮或按同一数字键，分隔比例复位为两轴 0.5；播放、暂停、EOF 时拖动分隔带或缩放窗口都会按新窗格尺寸重绘当前帧；竖带全高；横带在 TwoH/ThreeQ/Four 全宽，在 ThreeL 只覆盖右列、ThreeR 只覆盖左列；交叉点按下后按实际拖动方向锁定竖带或横带；ThreeQ 右下空位 |
 | 每路 HUD | 时间 `clock(pos) / clock(dur)`、进度滑块（拖动时不被 200ms tick 覆盖，松开才 seek）、档位下拉、−/播放暂停/＋、倍速下拉、移除 |
-| 工具栏 | 打开视频、历史（带条数）、7 个布局按钮；全局 «/档位/»、全部暂停/播放；全局倍速、叠加 −/步长/＋/徽标、设置 |
-| 底栏 | 空/已暂停/播放中状态 + 基线/叠加后倍率列表 + 固定快捷键提示 |
-| 键盘 | Space 全部暂停/继续；1–7 切布局（无效静默）；←/→ 全局 ±10s：短按在抬起时跳一次，按住 ≥500ms 后每 500ms 跳一次；Esc 关通知/面板、取消按住；面板/通知打开时全局键不生效 |
+| 工具栏 | 打开视频、历史（带条数）、7 个布局按钮；全局 «/档位/»（下拉读取设置中的跳转档位，«/» 按当前选中档位跳转）、全部暂停/播放；全局倍速、叠加 −/步长/＋/徽标、设置 |
+| 底栏 | 空/已暂停/播放中状态 + 基线/叠加后倍率列表 + 含当前 ←/→ 档位的快捷键提示 |
+| 键盘 | Space 全部暂停/继续；1–7 切布局（无效静默，按当前布局对应数字同样复位分隔比例）；←/→ 全局按当前选中档位跳转：短按在抬起时跳一次，按住 ≥500ms 后每 500ms 跳一次；Esc 关通知/面板、取消按住；面板/通知打开时全局键不生效 |
 | 打开视频 | 应用内文件面板：主目录起、隐藏点文件、只列 mkv/mp4/webm/mov/avi（大小写不敏感）、目录在前按名称升序、整行点击进目录、文件行点选/勾选、已选数+合计大小、按路径序打开，超 4 路逐个通知「已是 4 路」 |
 | 系统拖放 | 根窗口任意位置接收，不过滤扩展名，按顺序进空槽 |
-| 播放控制 | 单路播放/暂停（EOF 后从头重播）、±档位、进度 seek、全局 «/»、全部暂停/继续、全局倍速（10 档预设）、单路倍速（settings.rates）、叠加倍率（步长 0.1/0.25/0.5/1.0，范围 −0.5..7.5，有效倍率 clamp(base+overlay, 0.5, 8.0)） |
-| 设置面板 | 倍速列表、跳转档位（逗号/中文逗号/空格切分，空回落默认）、播放历史开关、历史组合等待 0–600 秒校验、恢复默认、取消不保存、保存后生效 |
+| 播放控制 | 单路播放/暂停（EOF 后从头重播）、±档位、进度 seek、全局 «/»（用全局当前档位）、全部暂停/继续、全局倍速（10 档预设）、单路倍速（settings.rates）、叠加倍率（步长 0.1/0.25/0.5/1.0，范围 −0.5..7.5，有效倍率 clamp(base+overlay, 0.5, 8.0)） |
+| 设置面板 | 倍速列表、跳转档位（逗号/中文逗号/空格切分，空回落默认；保存后同时出现在每路与全局档位下拉里，当前值不在列表时仍保留并显示）、播放历史开关、历史组合等待 0–600 秒校验、恢复默认、取消不保存、保存后生效 |
 | 播放历史 | 键 `path|size|mtime`；5s 存盘 + 单路/全部暂停、移除、恢复组合、退出时保存；尾部 5s 内不续播；按更新时间倒序，上限 200；面板「继续」/「清除历史」 |
 | 历史组合 | 布局+有序文件在等待秒数内不变则记住（最多 100，独立于 history 开关，0 关闭）；恢复前先记住当前组合；文件缺失禁止恢复并提示；缺失文件标「缺失」 |
 | 通知 | CPUI 原生 dialog；校验失败叠在面板之上；「确定」/Esc/scrim 关闭 |
@@ -35,7 +35,7 @@ mvPlayer 在 **CPUI 0.4.3** 上的重写版：最多同时播放 4 路视频，�
 
 1. **面板与通知改为 CPUI 原生 `ui.dialog`**（按你“能原生尽量原生”的要求）：整窗模态 + 焦点陷阱，固定宽 512（旧版文件 760×480、历史 720×480、设置 560×380 的自绘卡片取消）。面板/通知打开时不再响应空格/数字/左右键（旧版文件面板打开时空格仍生效）；Esc/scrim 关闭由框架完成。
 2. **布局图标用 CPUI 内置图标近似**：One→WindowMaximize、TwoV→Compare、TwoH→SingleColumn、ThreeL→PanelRight、ThreeR→Sidebar、ThreeQ→SplitView、Four→Modules。
-3. **期间修正**：设置面板两处文案改为与行为一致（“点击保存后生效”“出现在每路倍速下拉里”）；`history=false` 时「清除历史」也会落盘清空。
+3. **期间修正**：设置面板文案改为与行为一致（“点击保存后生效”、倍速“出现在每路倍速下拉里”、跳转档位“出现在每路与全局档位下拉里”）；`history=false` 时「清除历史」也会落盘清空。
 4. 新窗口默认 `min_size(720, 480)`；窗口逻辑尺寸可由 `MVPLAYER_WINDOW` 覆盖（默认 1280×800）。
 5. Linux 默认给 libmpv 设置 `sws-fast=yes`、`vd-lavc-threads=2`（仅 Linux，Windows 不带），`MVPLAYER_MPV_OPTS` 可覆盖；这是麒麟 VM 达 30fps 的关键。
 6. 新增统计探针（`MVPLAYER_STATS`）与 bench 脚本（`bench/`）。
@@ -47,16 +47,16 @@ libmpv (每路一个 handle，各自解码/音频/时钟)
    │  MPV_RENDER_API_TYPE_SW：bgr0 -> RGBA8（alpha=255）
    │  Linux + 旧版 libmpv 无 SW API 时回退 EGL/OpenGL 离屏 FBO 回读
    ▼
-每路一个渲染线程（mvplayer-render-{slot}，16ms 周期，只有 render_update 有新帧才渲染）
+每路一个渲染线程（mvplayer-render-{slot}，16ms 周期，render_update 有新帧才渲染；目标尺寸变化时即使暂停/EOF 也强制重绘缓存帧）
    │  写入该路 latest-frame 邮箱（覆盖旧帧即 dropped++）
    ▼
 CPUI App::update（pacer Waker 每 16.67ms 唤醒）：取最新帧 -> Bitmap::from_rgba（Arc 共享零拷贝）
-   │  AppState::ui 用 ui.image(&bitmap).size(逻辑宽, 逻辑高) 1:1 绘制
+   │  AppState::ui 用 ui.image(&bitmap).size(逻辑宽, 逻辑高) 1:1 绘制，旧尺寸帧超出窗格时按比例限幅
    ▼
 CPUI 纯 CPU 布局/光栅化/合成 -> 平台上屏（Windows DXGI flip-model，Linux X11 shm）
 ```
 
-- 渲染目标 = 窗格 Contain 内框（物理像素），取偶、下限 32、上限 3840×2160；libmpv 直接缩放到目标尺寸，所以 CPUI 端是 1:1 位图缩放，不做二次缩放。
+- 渲染目标 = 窗格 Contain 内框（物理像素），取偶、下限 2、上限 3840×2160；libmpv 直接缩放到目标尺寸，CPUI 端正常 1:1 绘制，目标变化后仍持有旧尺寸位图时按比例限幅，不超出窗格。
 - `App::update()` 里做取帧、200ms 状态 tick、5s 历史保存、组合观察、按住轮询；`App::ui()` 只读状态并绘制。CPUI 一帧内可能跑两次 ui，所有副作用只在 `update()` 或控件结果里发生。
 - 键盘：CPUI 只有按下事件；←/→ 的按住/抬起由 `device_query 4.0.1` 在 `update()` 中轮询物理键实现（`keypoll.rs`），不支持查询的平台退化为按下即跳一次。
 - 全部界面使用 CPUI 原生容器、`ui.select`、`ui.slider`、`ui.tabs`、`ui.checkbox`、`ui.switch`、`ui.text_input`、`ui.button`、`ui.dialog`、`ui.toast` 与 `ui.image`；舞台分隔带是 5px overlay 色带 + 命中测试，没有 canvas 自绘。
@@ -70,7 +70,7 @@ CPUI 纯 CPU 布局/光栅化/合成 -> 平台上屏（Windows DXGI flip-model�
 | `src/app.rs` | `AppState`（对应旧 AppView）、`impl App`（`ui`/`update`/`Drop`）、槽位/播放/历史/组合/设置/按键驱动的全部状态迁移、pacer、启动与收尾 |
 | `src/app_ui.rs` | 纯 CPUI 绘制：工具栏、舞台/窗格/HUD、分隔带、文件/历史/设置 dialog、通知、全局键盘与拖放 |
 | `src/video.rs` | `RenderState` 邮箱与每槽渲染线程；帧任务发布/撤销 |
-| `src/player.rs` | libmpv 动态加载与封装；`render_rgba(w,h)`；SW 路径与 Linux GL 回退统一输出 RGBA |
+| `src/player.rs` | libmpv 动态加载与封装；`render_rgba(w,h,force)`；SW 路径与 Linux GL 回退统一输出 RGBA |
 | `src/mpv_gl.rs` | 仅 Linux：旧版 libmpv 的 EGL/GLES 离屏 FBO 渲染 + `glReadPixels`；按线程复用 EGL 上下文 |
 | `src/keypoll.rs` | `device_query` 轮询 ←/→ 物理状态 + 按住状态机 `HoldState` |
 | `src/theme.rs` | 把旧版配色常量映射到 CPUI `Theme` |
@@ -78,7 +78,7 @@ CPUI 纯 CPU 布局/光栅化/合成 -> 平台上屏（Windows DXGI flip-model�
 | `src/files.rs` | 文件面板的目录读取/过滤/排序/选择状态（新增，带单测） |
 | `src/layout.rs` `model.rs` `combination.rs` `storage.rs` | 从旧版复用的框架无关模块（布局/倍率/组合观察/设置与历史存储），逻辑不变 |
 
-复用模块连同旧版 18 个单测一起保留；新增 `files.rs`、`keypoll.rs`、`video.rs` 的 RGBA 转换等测试，`cargo test --release` 共 34 项通过。
+复用模块连同旧版 18 个单测一起保留；新增 `files.rs`、`keypoll.rs`、`video.rs`、`app_ui.rs` 的 RGBA 转换、强制重绘判断、按住连跳档位、档位下拉与显示限幅等测试，`cargo test --release` 共 38 项通过。
 
 ## 4. 构建与运行
 
@@ -204,13 +204,15 @@ JSON 字段：`mode:"mvplayer"`、`window_logical`、`window_px`、`scale_factor
 
 ## 7. 测试与验证
 
-- `cargo test --release`：34 项通过（原 18 项 + `files`/`keypoll`/`stats`/RGBA 转换等新增 + 水平分隔带范围与交叉点双轴拖动测试 + 键盘自动重复不重置连跳计时）。
+- `cargo test --release`：38 项通过（原 18 项 + `files`/`keypoll`/`stats`/RGBA 转换等新增 + 水平分隔带范围与交叉点双轴拖动测试 + 键盘自动重复不重置连跳计时 + 目标尺寸变化才强制重绘 + 按住连跳使用当前传入档位 + 档位下拉当前值兜底与位图限幅）。
 - Windows：bench 自动运行校验窗口物理尺寸、`dropped=0`、fps；交互未见 Windows 手动键盘/对话框专项记录，建议首次使用时确认。
+- 2026-12-27 Windows 无窗口 libmpv 验证（临时程序）：暂停与 EOF 后无新帧时，新尺寸 `render_rgba(..., false)` 返回 `None`，`render_rgba(..., true)` 返回新尺寸 RGBA，随后 `..., false` 再次返回 `None`（1080p 测试片源：640×360→1280×720→320×180）。
+- 2026-12-27 Windows release 真实窗口验证：四路片源四宫格在 EOF 暂停态下拖动竖中缝后，各窗格按新尺寸重排；用户手动确认拖动与全局跳转时间设置正常。
 - 麒麟：bench 3×12s + 手动交互/视觉验证（见 §5.2）；2026-12-27 另用 xdotool 驱动指针 + 截图色带位置扫描验证：四宫格横带 564–568→464–468、竖带 958–962→878–882；左一右二横带只在右列（564–568→464–468）；左二右一横带只在左列（564–568→644–648）；悬停设置按钮 1s 后 tooltip「设置」显示在窗格画面之上。
 - tooltip/浮层验证（2026-12-27，麒麟，1280×720 窗）：全部 tooltip 统一延迟到根容器末尾声明后，覆盖上/下排、左/右列的 HUD 播放、前进、移除、档位、倍速 tooltip 均完整显示（28px 高），上排的盖在下排窗格上沿之上，下排的盖在底栏之上；工具栏布局（单路有效项「独占（1）」）与设置 tooltip 完整；HUD 档位/倍速下拉在上排、下排、左列完整展开，不被其他窗格遮挡。未悬停的 HUD 控件与工具栏全局/叠加按钮使用同一收集与声明路径。
 - 方向键验证（2026-12-27 修复后，麒麟 VM，单路 30s 片源）：短按 → 从 00:06 跳到 00:17，短按 ← 回到 00:08，按住 1.2s 连续跳档到片尾（HUD 00:30/00:30，mpv 日志 `Run command: seek` 目标 29.5s）。修复前 `HoldAction` 只传方向 ±1，被当作毫秒传给 seek，键盘实际只跳 ±1ms；已改为 `dir * HOLD_STEP_MS`（±10000ms）并更新单测。
 - Windows 按住验证（用户 2026-12-27 确认）：此前 CPUI 在 Windows 会把键盘自动重复的每次按下都交给应用，处理函数反复重设 500ms 计时，导致按住期间不连跳、松手才跳一次；已让同方向的重复按下不重置计时，Windows 重建后按住连续跳转正常。
-- 未做：DPI 非 100% 的 Linux 验证、Wayland 纯会话验证、拖放的自动化验证；Windows 未做交互专项验证。
+- 未做：DPI 非 100% 的 Linux 验证、Wayland 纯会话验证、拖放的自动化验证；Windows 交互仅按本次改动做定向验证，未做完整自动化交互回归。
 
 ## 8. 限制与后续
 

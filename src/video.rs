@@ -173,6 +173,11 @@ pub fn make_frame(width: u32, height: u32, pixels: Vec<u8>) -> Option<Frame> {
     Some(Frame { width, height, data: Arc::from(pixels) })
 }
 
+/// 已经渲染过一帧且目标尺寸变化时，需要让 libmpv 重绘缓存的当前帧。
+fn needs_redraw(rendered: Option<(u32, u32)>, target: (u32, u32)) -> bool {
+    rendered.is_some_and(|size| size != target)
+}
+
 /// 启动渲染线程：每个槽位一条线程，各自每 `FRAME_PERIOD` 把本路最新的 RGBA 帧放入信箱。
 pub fn spawn_render_worker(shared: Arc<RenderState>) -> std::io::Result<Vec<JoinHandle<()>>> {
     let mut handles = Vec::with_capacity(4);
@@ -180,6 +185,7 @@ pub fn spawn_render_worker(shared: Arc<RenderState>) -> std::io::Result<Vec<Join
         let shared = Arc::clone(&shared);
         let handle = std::thread::Builder::new().name(format!("mvplayer-render-{slot}")).spawn(move || {
             let mut active: Option<ActiveRender> = None;
+            let mut rendered: Option<(u32, u32)> = None;
             while !shared.stopped() {
                 let tick_start = Instant::now();
                 let job = shared.jobs.lock().unwrap().iter().find(|j| j.slot == slot).cloned();
@@ -193,14 +199,17 @@ pub fn spawn_render_worker(shared: Arc<RenderState>) -> std::io::Result<Vec<Join
                 let key = Arc::as_ptr(&job.player) as usize;
                 if active.as_ref().is_none_or(|current| current.key != key) {
                     active = Some(ActiveRender { key, player: Arc::clone(&job.player) });
+                    rendered = None;
                 }
                 let (w, h) = shared.target(slot);
                 if w > 0 && h > 0 && !shared.has_unconsumed(slot) {
+                    let force = needs_redraw(rendered, (w, h));
                     let started = Instant::now();
-                    if let Some((pixels, status)) = job.player.render_rgba(w, h) {
+                    if let Some((pixels, status)) = job.player.render_rgba(w, h, force) {
                         if let Some(frame) = make_frame(w, h, pixels) {
                             shared.record_render(slot, started.elapsed());
                             shared.publish_latest(slot, LatestFrame { epoch: job.epoch, frame, status });
+                            rendered = Some((w, h));
                         }
                     }
                 }
@@ -277,5 +286,12 @@ mod tests {
         let f = make_frame(3, 1, vec![7; 12]).unwrap();
         assert_eq!((f.width, f.height), (3, 1));
         assert_eq!(f.data.len(), 12);
+    }
+
+    #[test]
+    fn 首次和同尺寸不强制重绘而变化尺寸后重绘() {
+        assert!(!needs_redraw(None, (640, 360)));
+        assert!(!needs_redraw(Some((640, 360)), (640, 360)));
+        assert!(needs_redraw(Some((640, 360)), (320, 360)));
     }
 }

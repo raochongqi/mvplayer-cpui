@@ -38,14 +38,6 @@ pub fn preset_rates() -> Vec<String> {
         .collect()
 }
 
-/// Fyne 版的固定全局档位列表。
-pub fn preset_global_steps() -> Vec<String> {
-    ["10s", "30s", "60s", "120s"]
-        .into_iter()
-        .map(str::to_string)
-        .collect()
-}
-
 pub fn overlay_steps() -> Vec<String> {
     ["0.1", "0.25", "0.5", "1.0"]
         .into_iter()

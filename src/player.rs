@@ -638,21 +638,23 @@ impl MpvPlayer {
     /// 渲染一帧到 RGBA 字节缓冲（行优先、非预乘，alpha 填 255）。返回像素与同一把锁内
     /// 读到的状态，UI 线程只消费随帧状态，不再在每帧 render 中直接等这把锁。
     /// 只应作为渲染线程的调用入口（worker 线程不调用其它普通 API）。
-    pub fn render_rgba(&self, w: u32, h: u32) -> Option<(Vec<u8>, PlaybackStatus)> {
+    ///
+    /// `force` 为 true 时即使没有新帧也重绘当前缓存的帧，用于暂停/结束时切换到新尺寸。
+    pub fn render_rgba(&self, w: u32, h: u32, force: bool) -> Option<(Vec<u8>, PlaybackStatus)> {
         let inner = self.lock();
         if inner.closed || inner.render.is_null() || w == 0 || h == 0 { return None; }
         #[cfg(target_os = "linux")]
         if inner.gl.is_some() {
             let flags = unsafe { (self.api.render_update)(inner.render) };
-            if flags & 1 == 0 { return None; }
+            if flags & 1 == 0 && !force { return None; }
             let mut inner = inner;
             let pixels = self.render_opengl_locked(&mut inner, w, h)?;
             let status = self.status_locked(&inner);
             return Some((pixels, status));
         }
-        // 只有 libmpv 报告有新帧时才渲染，避免把旧帧重复计入产出。
+        // 只有 libmpv 报告有新帧时才渲染，避免把旧帧重复计入产出；目标尺寸变化时例外。
         let flags = unsafe { (self.api.render_update)(inner.render) };
-        if flags & 1 == 0 { return None; }
+        if flags & 1 == 0 && !force { return None; }
         let width = w as c_int;
         let height = h as c_int;
         let stride = (w as usize).checked_mul(4)?;
